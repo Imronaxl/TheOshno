@@ -1,7 +1,9 @@
 # TheOshno
 
-Учебный маркетплейс на Java и C++. Команда: Imronaxl и umedmukhitdinov. Оба участника работают с обоими языками; задачи распределяются через Issues.
+Учебный маркетплейс на Java и C++. Imronaxl и umedmukhitdinov работают с обоими языками.
 
 Стек: Spring Boot, userver, PostgreSQL, gRPC, Kafka, Redis, Elasticsearch, Docker Compose, Kubernetes, Prometheus, Grafana, GitHub Actions.
 
-Работа: отдельные feature-ветки, Pull Requests, взаимный review и CI. Статус: подготовка проекта. Начальная документация подготовлена с помощью ChatGPT по поручению владельца.
+[Доска задач](docs/task-board.md) · [День 1](docs/day-01.md) · [Отчёты](docs/reports/template.md).
+
+Работа через Issues, feature-ветки, Pull Requests, взаимное review и CI. Документация подготовлена с помощью ChatGPT по поручению владельца.
