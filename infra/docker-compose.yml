@@ -1,0 +1,38 @@
+services:
+  commerce-db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${COMMERCE_DB_NAME:-commerce}
+      POSTGRES_USER: ${COMMERCE_DB_USER:-commerce}
+      POSTGRES_PASSWORD: ${COMMERCE_DB_PASSWORD:-local-only-change-me}
+    ports:
+      - "127.0.0.1:${COMMERCE_DB_PORT:-5432}:5432"
+    volumes:
+      - commerce-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+
+  inventory-db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: ${INVENTORY_DB_NAME:-inventory}
+      POSTGRES_USER: ${INVENTORY_DB_USER:-inventory}
+      POSTGRES_PASSWORD: ${INVENTORY_DB_PASSWORD:-local-only-change-me}
+    ports:
+      - "127.0.0.1:${INVENTORY_DB_PORT:-5433}:5432"
+    volumes:
+      - inventory-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 5s
+
+volumes:
+  commerce-db-data:
+  inventory-db-data:
